@@ -2,23 +2,24 @@ import React, { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useUser, UserButton } from "@clerk/react";
 import { useTheme } from "next-themes";
-import { 
-  LayoutDashboard, 
-  AlertTriangle, 
-  Activity, 
-  CheckSquare, 
-  Zap, 
-  Bookmark, 
-  TrendingUp, 
-  Plug, 
+import {
+  LayoutDashboard,
+  AlertTriangle,
+  Activity,
+  CheckSquare,
+  Zap,
+  Bookmark,
+  TrendingUp,
+  Plug,
   Settings,
   Bell,
   Menu,
   Moon,
-  Sun
+  Sun,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Badge } from "@/components/ui/badge";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -35,99 +36,156 @@ const footerNavItems = [
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 
+const PAGE_TITLES: Record<string, string> = {
+  dashboard: "Dashboard",
+  leaks: "Revenue Leaks",
+  diagnoses: "Diagnoses",
+  actions: "Action Plan",
+  ads: "Ad Intelligence",
+  collections: "Collections",
+  impact: "Impact Tracking",
+  settings: "Settings",
+};
+
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
   const { user } = useUser();
   const { theme, setTheme } = useTheme();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
-  const NavLinks = () => (
-    <>
-      <div className="space-y-1">
+  const pageKey = location.split("/")[1] || "dashboard";
+  const pageTitle = PAGE_TITLES[pageKey] || "Dashboard";
+
+  const NavLinks = ({ onNavigate }: { onNavigate?: () => void }) => (
+    <div className="flex flex-col flex-1 gap-1">
+      <div className="flex-1 space-y-0.5">
         {navItems.map((item) => {
           const isActive = location === item.href;
           return (
             <Link key={item.href} href={item.href}>
-              <span className={`flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors ${isActive ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-muted hover:text-foreground'}`}>
-                <item.icon className="w-5 h-5" />
+              <span
+                onClick={onNavigate}
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium cursor-pointer transition-all duration-150 select-none ${
+                  isActive
+                    ? "bg-primary/10 text-primary"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground active:scale-[0.98]"
+                }`}
+              >
+                <item.icon className={`w-4 h-4 shrink-0 ${isActive ? "text-primary" : ""}`} />
                 {item.label}
               </span>
             </Link>
           );
         })}
       </div>
-      <div className="mt-auto space-y-1">
+
+      <div className="mt-auto pt-2 border-t border-border space-y-0.5">
         {footerNavItems.map((item) => {
-          const isActive = location.startsWith(item.href) && (item.href !== '/settings' || location === '/settings');
+          const isActive =
+            location.startsWith(item.href) &&
+            (item.href !== "/settings" || location === "/settings");
           return (
             <Link key={item.href} href={item.href}>
-              <span className={`flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors ${isActive ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-muted hover:text-foreground'}`}>
-                <item.icon className="w-5 h-5" />
+              <span
+                onClick={onNavigate}
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium cursor-pointer transition-all duration-150 select-none ${
+                  isActive
+                    ? "bg-primary/10 text-primary"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground active:scale-[0.98]"
+                }`}
+              >
+                <item.icon className={`w-4 h-4 shrink-0 ${isActive ? "text-primary" : ""}`} />
                 {item.label}
+                {item.href === "/settings/integrations" && (
+                  <Badge variant="outline" className="ml-auto text-[10px] px-1.5 py-0 h-4">
+                    9
+                  </Badge>
+                )}
               </span>
             </Link>
           );
         })}
       </div>
-    </>
+    </div>
   );
 
   return (
     <div className="min-h-screen bg-background flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden md:flex w-64 flex-col border-r border-border bg-sidebar px-4 py-6">
-        <div className="flex items-center gap-2 mb-8 px-2">
-          <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="Logo" className="w-8 h-8" />
-          <span className="font-bold text-lg tracking-tight">Revenue Leak Detector</span>
+      <aside className="hidden md:flex w-60 flex-col border-r border-border bg-sidebar px-3 py-5">
+        <div className="flex items-center gap-2.5 mb-6 px-2">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-purple-700 flex items-center justify-center shadow-sm">
+            <span className="text-white font-bold text-sm">R</span>
+          </div>
+          <div>
+            <span className="font-bold text-sm tracking-tight block leading-tight">Revenue Leak</span>
+            <span className="text-[10px] text-muted-foreground leading-tight">Detector</span>
+          </div>
         </div>
-        <div className="flex-1 flex flex-col gap-4">
-          <NavLinks />
-        </div>
+
+        {user && (
+          <div className="flex items-center gap-2.5 mb-5 px-2 py-2.5 rounded-lg bg-muted/50">
+            <UserButton />
+            <div className="min-w-0">
+              <p className="text-xs font-semibold truncate">{user.fullName || user.primaryEmailAddress?.emailAddress?.split("@")[0]}</p>
+              <p className="text-[10px] text-muted-foreground truncate">{user.primaryEmailAddress?.emailAddress}</p>
+            </div>
+          </div>
+        )}
+
+        <NavLinks />
       </aside>
 
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         {/* Header */}
-        <header className="h-16 border-b border-border bg-card flex items-center justify-between px-4 lg:px-8">
-          <div className="flex items-center gap-4">
+        <header className="h-14 border-b border-border bg-card/80 backdrop-blur-sm flex items-center justify-between px-4 lg:px-6 shrink-0">
+          <div className="flex items-center gap-3">
+            {/* Mobile menu */}
             <Sheet open={isMobileOpen} onOpenChange={setIsMobileOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon" className="md:hidden">
                   <Menu className="w-5 h-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="w-64 p-0">
-                <div className="px-4 py-6 flex flex-col h-full bg-sidebar">
-                  <div className="flex items-center gap-2 mb-8 px-2">
-                    <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="Logo" className="w-8 h-8" />
-                    <span className="font-bold text-lg tracking-tight">RLD</span>
+              <SheetContent side="left" className="w-60 p-0 bg-sidebar">
+                <div className="px-3 py-5 flex flex-col h-full">
+                  <div className="flex items-center gap-2.5 mb-6 px-2">
+                    <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-purple-700 flex items-center justify-center">
+                      <span className="text-white font-bold text-sm">R</span>
+                    </div>
+                    <span className="font-bold text-sm tracking-tight">Revenue Leak Detector</span>
                   </div>
-                  <div className="flex-1 flex flex-col gap-4">
-                    <NavLinks />
-                  </div>
+                  <NavLinks onNavigate={() => setIsMobileOpen(false)} />
                 </div>
               </SheetContent>
             </Sheet>
-            <h1 className="text-xl font-semibold capitalize hidden sm:block">
-              {location.split('/')[1] || 'Dashboard'}
-            </h1>
+
+            <h1 className="text-base font-semibold tracking-tight">{pageTitle}</h1>
           </div>
-          
-          <div className="flex items-center gap-4">
-            <Button variant="ghost" size="icon" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
-              <Sun className="w-5 h-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-              <Moon className="absolute w-5 h-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-              <span className="sr-only">Toggle theme</span>
+
+          <div className="flex items-center gap-1">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-9 w-9"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              title="Toggle theme"
+            >
+              <Sun className="w-4 h-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+              <Moon className="absolute w-4 h-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
             </Button>
-            <Button variant="ghost" size="icon" className="relative">
-              <Bell className="w-5 h-5" />
-              <span className="absolute top-2 right-2 w-2 h-2 bg-destructive rounded-full" />
+            <Button variant="ghost" size="icon" className="h-9 w-9 relative" title="Notifications">
+              <Bell className="w-4 h-4" />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-destructive rounded-full border-2 border-card" />
             </Button>
-            <UserButton afterSignOutUrl={`${import.meta.env.BASE_URL}`} />
+            <div className="hidden md:block ml-1">
+              <UserButton />
+            </div>
           </div>
         </header>
 
         {/* Main Content */}
-        <main className="flex-1 overflow-auto p-4 lg:p-8">
+        <main className="flex-1 overflow-auto p-5 lg:p-7">
           {children}
         </main>
       </div>

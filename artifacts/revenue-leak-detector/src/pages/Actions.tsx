@@ -85,7 +85,7 @@ export default function Actions() {
         <div className="mt-4">
            <Select 
             value={action.status} 
-            onValueChange={(val) => updateAction.mutate({ data: { status: val as any } })}
+            onValueChange={(val) => updateAction.mutate({ id: action.id, data: { status: val as any } })}
           >
             <SelectTrigger className="w-full h-8 text-xs bg-muted/50 border-transparent hover:border-border">
               <SelectValue />

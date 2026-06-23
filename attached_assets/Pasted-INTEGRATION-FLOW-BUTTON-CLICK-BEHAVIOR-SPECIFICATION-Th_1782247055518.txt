@@ -1,0 +1,268 @@
+INTEGRATION FLOW (BUTTON CLICK BEHAVIOR SPECIFICATION)
+
+This defines EXACT system behavior when a user interacts with any integration button inside Revenue Leak Detector.
+
+====================================================
+ENTRY POINT
+====================================================
+
+User navigates to:
+Settings → Integrations
+
+They see integration cards:
+
+- Meta Ads
+- Google Ads
+- TikTok Ads
+- Google Analytics
+- Stripe
+- Paystack
+- Shopify
+- WooCommerce
+- HubSpot
+
+Each card includes a primary CTA button:
+
+[ Connect ] OR [ Manage ] OR [ Pause Sync ]
+
+====================================================
+CASE 1: USER CLICKS "CONNECT"
+====================================================
+
+This applies when integration is NOT yet connected.
+
+---
+
+STEP 1 — INITIATE CONNECTION MODAL
+
+System opens a centered modal:
+
+Title:
+Connect {Platform Name}
+
+Description:
+Securely connect your {Platform} account to enable revenue intelligence.
+
+Button:
+[ Continue with {Platform} ]
+
+---
+
+STEP 2 — OAUTH REDIRECT
+
+On click:
+
+System redirects user to platform authentication:
+
+- Meta → Facebook Login OAuth
+- Google → Google OAuth
+- TikTok → TikTok OAuth
+- Stripe → Stripe OAuth
+- Shopify → Shopify login/auth screen
+
+User enters credentials and grants permissions.
+
+Required permissions:
+
+- Account access
+- Campaign data (for ad platforms)
+- Analytics data (where applicable)
+- Revenue/payment data (Stripe/Paystack)
+
+---
+
+STEP 3 — RETURN TO PLATFORM
+
+After successful authentication:
+
+User is redirected back to SaaS.
+
+System shows:
+
+"Authentication Successful"
+
+Then automatically proceeds to next step.
+
+---
+
+STEP 4 — ACCOUNT SELECTION SCREEN
+
+This step appears ONLY if multiple accounts exist.
+
+User must select:
+
+Meta:
+- Ad Account(s)
+- Business Manager
+
+Google Ads:
+- Account ID(s)
+
+Google Analytics:
+- Property / View
+
+Shopify:
+- Store selection
+
+Stripe/Paystack:
+- Business account
+
+UI:
+
+Checkbox list or radio selection depending on platform.
+
+Button:
+[ Confirm Selection ]
+
+---
+
+STEP 5 — DATA SYNC INITIALIZATION
+
+System shows loading state:
+
+"Syncing your data…"
+
+Behind the scenes:
+
+- Pull last 30–90 days historical data
+- Begin real-time sync setup
+- Normalize incoming datasets
+- Map data into unified revenue model
+
+Progress indicators:
+
+- Fetching data
+- Processing data
+- Building insights engine
+
+---
+
+STEP 6 — CONNECTION SUCCESS STATE
+
+Once completed:
+
+System shows success screen:
+
+Title:
+Connection Successful
+
+Summary:
+- Data sources active
+- Sync enabled
+- AI analysis activated
+
+Buttons:
+
+[ Go to Dashboard ]
+[ View Integration ]
+
+---
+
+====================================================
+CASE 2: USER CLICKS "MANAGE"
+====================================================
+
+This applies when integration is already connected.
+
+---
+
+SYSTEM OPENS INTEGRATION DETAIL PANEL
+
+Shows:
+
+- Connection status (Active / Partial / Failed)
+- Last sync time
+- Data health score
+- Connected accounts/assets
+
+---
+
+AVAILABLE ACTIONS:
+
+[ Pause Sync ]
+[ Resume Sync ]
+[ Reconnect Account ]
+[ Switch Account ]
+[ Disconnect Integration ]
+
+---
+
+ACTION BEHAVIOR:
+
+PAUSE SYNC:
+- Stops data ingestion
+- Keeps historical data intact
+- Marks status: "Paused"
+
+RESUME SYNC:
+- Restarts data ingestion
+- Re-syncs recent updates
+
+RECONNECT:
+- Triggers OAuth flow again
+
+SWITCH ACCOUNT:
+- Opens account selection step again
+
+DISCONNECT:
+- Removes integration connection
+- Deletes sync pipeline (but keeps historical stored data unless user deletes manually)
+
+---
+
+====================================================
+CASE 3: SYNC ERROR STATE
+====================================================
+
+If connection fails or expires:
+
+System shows:
+
+- Error message
+- Reason (expired token / permission revoked / API failure)
+
+Actions:
+
+[ Reconnect ]
+[ Troubleshoot ]
+[ Contact Support ]
+
+---
+
+====================================================
+CASE 4: REAL-TIME SYNC BEHAVIOR (BACKGROUND SYSTEM)
+====================================================
+
+Once connected:
+
+System runs continuously:
+
+- Syncs new campaign data every X interval
+- Updates revenue metrics in real-time
+- Feeds AI engine continuously
+- Updates leak detection automatically
+
+Triggers:
+
+- New campaign detected
+- Performance drop detected
+- Spend anomaly detected
+
+System automatically updates:
+
+- Revenue leaks
+- Recommendations
+- Dashboard insights
+
+---
+
+====================================================
+KEY SYSTEM RULES
+====================================================
+
+1. NO manual ad-link input is allowed for integrations
+2. All integrations must use OAuth authentication
+3. All data must be normalized into a unified model
+4. Integration state must always be visible (Active / Paused / Error)
+5. System must always maintain historical + live sync data
+6. AI engine depends on integrations as primary data source

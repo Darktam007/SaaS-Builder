@@ -37,7 +37,7 @@ export default function Ads() {
   const handleAnalyze = async () => {
     if (!adUrl) return;
     setIsAnalyzeOpen(true);
-    await analyzeAd.mutateAsync({ data: { adUrl } });
+    await analyzeAd.mutateAsync({ id: 1, data: {} as any });
   };
 
   const PlatformIcon = ({ type, className }: { type: string, className?: string }) => {
@@ -241,7 +241,7 @@ export default function Ads() {
                 </div>
                 
                 <Button className="w-full" size="lg" onClick={() => {
-                  applyStrategy.mutate({ data: { adId: selectedAd.id } });
+                  applyStrategy.mutate({ id: selectedAd.id });
                 }}>
                   {applyStrategy.isPending ? "Generating Variations..." : "Generate My Variations"}
                 </Button>

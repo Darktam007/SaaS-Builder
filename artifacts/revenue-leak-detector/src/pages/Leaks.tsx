@@ -104,7 +104,7 @@ export default function Leaks() {
                   <span className="text-sm font-medium">Status</span>
                   <Select 
                     value={leak.status} 
-                    onValueChange={(val) => updateLeak.mutate({ data: { status: val as any } })}
+                    onValueChange={(val) => updateLeak.mutate({ id: leak.id, data: { status: val as any } })}
                   >
                     <SelectTrigger className="w-[140px] h-8 text-xs">
                       <SelectValue />
