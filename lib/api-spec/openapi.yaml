@@ -3,20 +3,37 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Revenue Leak Detector API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: onboarding
+    description: Onboarding and business profile
+  - name: leaks
+    description: Revenue leak detection
+  - name: actions
+    description: Action engine
+  - name: diagnoses
+    description: AI diagnosis engine
+  - name: ad-intelligence
+    description: Ad intelligence module
+  - name: collections
+    description: Ad collections
+  - name: integrations
+    description: Platform integrations
+  - name: dashboard
+    description: Dashboard summary data
+  - name: impact
+    description: Impact tracking
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +41,783 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # ── Onboarding ──────────────────────────────────────────────────────────────
+  /onboarding/profile:
+    get:
+      operationId: getOnboardingProfile
+      tags: [onboarding]
+      summary: Get user's onboarding profile
+      responses:
+        "200":
+          description: Profile found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BusinessProfile"
+        "404":
+          description: Not found
+    post:
+      operationId: createOnboardingProfile
+      tags: [onboarding]
+      summary: Create or update onboarding profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BusinessProfileInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BusinessProfile"
+    patch:
+      operationId: updateOnboardingProfile
+      tags: [onboarding]
+      summary: Update business profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BusinessProfileUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BusinessProfile"
+
+  /onboarding/status:
+    get:
+      operationId: getOnboardingStatus
+      tags: [onboarding]
+      summary: Get current onboarding completion status
+      responses:
+        "200":
+          description: Status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OnboardingStatus"
+
+  # ── Dashboard ────────────────────────────────────────────────────────────────
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Get revenue health summary for dashboard
+      responses:
+        "200":
+          description: Summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  /dashboard/ai-executive-summary:
+    get:
+      operationId: getAiExecutiveSummary
+      tags: [dashboard]
+      summary: Get AI-generated executive summary
+      responses:
+        "200":
+          description: Summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiExecutiveSummary"
+
+  # ── Revenue Leaks ────────────────────────────────────────────────────────────
+  /leaks:
+    get:
+      operationId: getLeaks
+      tags: [leaks]
+      summary: List all detected revenue leaks
+      parameters:
+        - in: query
+          name: severity
+          schema:
+            type: string
+            enum: [low, medium, high, critical]
+        - in: query
+          name: leakType
+          schema:
+            type: string
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [open, in_progress, resolved]
+      responses:
+        "200":
+          description: List of leaks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RevenueLeak"
+    post:
+      operationId: createLeak
+      tags: [leaks]
+      summary: Manually create a revenue leak entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RevenueLeakInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RevenueLeak"
+
+  /leaks/{id}:
+    get:
+      operationId: getLeak
+      tags: [leaks]
+      summary: Get a single revenue leak
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Leak detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RevenueLeak"
+    patch:
+      operationId: updateLeak
+      tags: [leaks]
+      summary: Update a revenue leak
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RevenueLeakUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RevenueLeak"
+    delete:
+      operationId: deleteLeak
+      tags: [leaks]
+      summary: Delete a revenue leak
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /leaks/stats:
+    get:
+      operationId: getLeakStats
+      tags: [leaks]
+      summary: Get revenue leak statistics and totals
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeakStats"
+
+  # ── Diagnoses ────────────────────────────────────────────────────────────────
+  /diagnoses:
+    get:
+      operationId: getDiagnoses
+      tags: [diagnoses]
+      summary: List AI diagnoses
+      responses:
+        "200":
+          description: List of diagnoses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Diagnosis"
+    post:
+      operationId: createDiagnosis
+      tags: [diagnoses]
+      summary: Run AI diagnosis on a leak
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DiagnosisInput"
+      responses:
+        "201":
+          description: Diagnosis created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Diagnosis"
+
+  /diagnoses/{id}:
+    get:
+      operationId: getDiagnosis
+      tags: [diagnoses]
+      summary: Get a single diagnosis
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Diagnosis detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Diagnosis"
+
+  # ── Actions ──────────────────────────────────────────────────────────────────
+  /actions:
+    get:
+      operationId: getActions
+      tags: [actions]
+      summary: List all actions
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [not_started, in_progress, completed]
+        - in: query
+          name: priority
+          schema:
+            type: string
+            enum: [low, medium, high, critical]
+      responses:
+        "200":
+          description: List of actions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Action"
+    post:
+      operationId: createAction
+      tags: [actions]
+      summary: Create an action
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ActionInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Action"
+
+  /actions/{id}:
+    get:
+      operationId: getAction
+      tags: [actions]
+      summary: Get a single action
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Action detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Action"
+    patch:
+      operationId: updateAction
+      tags: [actions]
+      summary: Update action status or details
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ActionUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Action"
+    delete:
+      operationId: deleteAction
+      tags: [actions]
+      summary: Delete an action
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /actions/stats:
+    get:
+      operationId: getActionStats
+      tags: [actions]
+      summary: Get action completion statistics
+      responses:
+        "200":
+          description: Action stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActionStats"
+
+  # ── Impact Tracking ──────────────────────────────────────────────────────────
+  /impact:
+    get:
+      operationId: getImpactRecords
+      tags: [impact]
+      summary: List impact tracking records
+      responses:
+        "200":
+          description: Impact records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ImpactRecord"
+    post:
+      operationId: createImpactRecord
+      tags: [impact]
+      summary: Log an impact record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ImpactRecordInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImpactRecord"
+
+  /impact/summary:
+    get:
+      operationId: getImpactSummary
+      tags: [impact]
+      summary: Get total revenue recovered and improvement summary
+      responses:
+        "200":
+          description: Impact summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImpactSummary"
+
+  # ── Ad Intelligence ──────────────────────────────────────────────────────────
+  /ads:
+    get:
+      operationId: getAds
+      tags: [ad-intelligence]
+      summary: List ad intelligence entries
+      parameters:
+        - in: query
+          name: platform
+          schema:
+            type: string
+            enum: [facebook, tiktok, google]
+        - in: query
+          name: industry
+          schema:
+            type: string
+        - in: query
+          name: objective
+          schema:
+            type: string
+        - in: query
+          name: format
+          schema:
+            type: string
+        - in: query
+          name: keyword
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of ads
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AdEntry"
+    post:
+      operationId: createAd
+      tags: [ad-intelligence]
+      summary: Add an ad for analysis
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdEntryInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdEntry"
+
+  /ads/{id}:
+    get:
+      operationId: getAd
+      tags: [ad-intelligence]
+      summary: Get full ad breakdown
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Ad detail with full breakdown
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdEntry"
+
+  /ads/trending:
+    get:
+      operationId: getTrendingAds
+      tags: [ad-intelligence]
+      summary: Get trending ads by platform
+      parameters:
+        - in: query
+          name: platform
+          schema:
+            type: string
+            enum: [facebook, tiktok, google]
+      responses:
+        "200":
+          description: Trending ads
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AdEntry"
+
+  /ads/{id}/analyze:
+    post:
+      operationId: analyzeAd
+      tags: [ad-intelligence]
+      summary: Run AI analysis on an ad
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdAnalysisRequest"
+      responses:
+        "200":
+          description: Analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdAnalysis"
+
+  /ads/{id}/apply-strategy:
+    post:
+      operationId: applyAdStrategy
+      tags: [ad-intelligence]
+      summary: Generate strategy variations from an ad
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Strategy variations
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdStrategy"
+
+  # ── Collections ──────────────────────────────────────────────────────────────
+  /collections:
+    get:
+      operationId: getCollections
+      tags: [collections]
+      summary: List user ad collections
+      responses:
+        "200":
+          description: Collections list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Collection"
+    post:
+      operationId: createCollection
+      tags: [collections]
+      summary: Create a collection
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CollectionInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Collection"
+
+  /collections/{id}:
+    get:
+      operationId: getCollection
+      tags: [collections]
+      summary: Get a collection with its ads
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Collection detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Collection"
+    patch:
+      operationId: updateCollection
+      tags: [collections]
+      summary: Update a collection
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CollectionUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Collection"
+    delete:
+      operationId: deleteCollection
+      tags: [collections]
+      summary: Delete a collection
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /collections/{id}/ads:
+    post:
+      operationId: addAdToCollection
+      tags: [collections]
+      summary: Add an ad to a collection
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CollectionAdInput"
+      responses:
+        "200":
+          description: Ad added
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Collection"
+
+  /collections/{id}/ads/{adId}:
+    delete:
+      operationId: removeAdFromCollection
+      tags: [collections]
+      summary: Remove an ad from a collection
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: adId
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Removed
+
+  # ── Integrations ─────────────────────────────────────────────────────────────
+  /integrations:
+    get:
+      operationId: getIntegrations
+      tags: [integrations]
+      summary: List all integration connections
+      responses:
+        "200":
+          description: Integrations list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Integration"
+    post:
+      operationId: createIntegration
+      tags: [integrations]
+      summary: Connect a new integration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IntegrationInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Integration"
+
+  /integrations/{id}:
+    get:
+      operationId: getIntegration
+      tags: [integrations]
+      summary: Get integration details
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Integration detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Integration"
+    patch:
+      operationId: updateIntegration
+      tags: [integrations]
+      summary: Update integration settings
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IntegrationUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Integration"
+    delete:
+      operationId: deleteIntegration
+      tags: [integrations]
+      summary: Disconnect integration
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Disconnected
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +825,918 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    # ── Business Profile ───────────────────────────────────────────────────────
+    BusinessProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        role:
+          type: string
+          enum: [business_owner, marketing_professional, agency, freelancer]
+        businessName:
+          type: string
+        industry:
+          type: string
+        description:
+          type: ["string", "null"]
+        website:
+          type: ["string", "null"]
+        revenueGoal:
+          type: ["number", "null"]
+        primaryObjective:
+          type: ["string", "null"]
+        teamSize:
+          type: ["string", "null"]
+        onboardingStep:
+          type: integer
+        onboardingComplete:
+          type: boolean
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required:
+        - id
+        - userId
+        - role
+        - businessName
+        - industry
+        - onboardingStep
+        - onboardingComplete
+        - createdAt
+        - updatedAt
+
+    BusinessProfileInput:
+      type: object
+      properties:
+        role:
+          type: string
+          enum: [business_owner, marketing_professional, agency, freelancer]
+        businessName:
+          type: string
+        industry:
+          type: string
+        description:
+          type: string
+        website:
+          type: string
+        revenueGoal:
+          type: number
+        primaryObjective:
+          type: string
+        teamSize:
+          type: string
+        onboardingStep:
+          type: integer
+        onboardingComplete:
+          type: boolean
+      required: [role, businessName, industry]
+
+    BusinessProfileUpdate:
+      type: object
+      properties:
+        role:
+          type: string
+          enum: [business_owner, marketing_professional, agency, freelancer]
+        businessName:
+          type: string
+        industry:
+          type: string
+        description:
+          type: string
+        website:
+          type: string
+        revenueGoal:
+          type: number
+        primaryObjective:
+          type: string
+        teamSize:
+          type: string
+        onboardingStep:
+          type: integer
+        onboardingComplete:
+          type: boolean
+
+    OnboardingStatus:
+      type: object
+      properties:
+        step:
+          type: integer
+        complete:
+          type: boolean
+        role:
+          type: ["string", "null"]
+      required: [step, complete]
+
+    # ── Dashboard ──────────────────────────────────────────────────────────────
+    DashboardSummary:
+      type: object
+      properties:
+        revenueHealthScore:
+          type: number
+        revenueAtRisk:
+          type: number
+        totalLeaks:
+          type: integer
+        criticalLeaks:
+          type: integer
+        openActions:
+          type: integer
+        completedActions:
+          type: integer
+        revenueRecovered:
+          type: number
+        topLeaks:
+          type: array
+          items:
+            $ref: "#/components/schemas/RevenueLeak"
+        bestNextAction:
+          $ref: "#/components/schemas/Action"
+        recentActivity:
+          type: array
+          items:
+            $ref: "#/components/schemas/ActivityItem"
+      required:
+        - revenueHealthScore
+        - revenueAtRisk
+        - totalLeaks
+        - criticalLeaks
+        - openActions
+        - completedActions
+        - revenueRecovered
+        - topLeaks
+        - recentActivity
+
+    AiExecutiveSummary:
+      type: object
+      properties:
+        summary:
+          type: string
+        keyInsights:
+          type: array
+          items:
+            type: string
+        topRecommendation:
+          type: string
+        urgencyLevel:
+          type: string
+          enum: [low, medium, high, critical]
+        generatedAt:
+          type: string
+      required: [summary, keyInsights, topRecommendation, urgencyLevel, generatedAt]
+
+    ActivityItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        timestamp:
+          type: string
+        severity:
+          type: ["string", "null"]
+      required: [id, type, title, description, timestamp]
+
+    # ── Revenue Leaks ──────────────────────────────────────────────────────────
+    RevenueLeak:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        leakType:
+          type: string
+          enum:
+            - conversion_leak
+            - ad_spend_waste
+            - retention_leak
+            - checkout_friction
+            - funnel_dropoff
+            - lead_quality
+            - audience_saturation
+            - poor_creative
+        severity:
+          type: string
+          enum: [low, medium, high, critical]
+        status:
+          type: string
+          enum: [open, in_progress, resolved]
+        revenueLossEstimate:
+          type: number
+        confidenceScore:
+          type: number
+        rootCause:
+          type: string
+        evidence:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required:
+        - id
+        - userId
+        - leakType
+        - severity
+        - status
+        - revenueLossEstimate
+        - confidenceScore
+        - rootCause
+        - evidence
+        - title
+        - description
+        - createdAt
+        - updatedAt
+
+    RevenueLeakInput:
+      type: object
+      properties:
+        leakType:
+          type: string
+          enum:
+            - conversion_leak
+            - ad_spend_waste
+            - retention_leak
+            - checkout_friction
+            - funnel_dropoff
+            - lead_quality
+            - audience_saturation
+            - poor_creative
+        severity:
+          type: string
+          enum: [low, medium, high, critical]
+        revenueLossEstimate:
+          type: number
+        confidenceScore:
+          type: number
+        rootCause:
+          type: string
+        evidence:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+      required:
+        - leakType
+        - severity
+        - revenueLossEstimate
+        - confidenceScore
+        - rootCause
+        - evidence
+        - title
+        - description
+
+    RevenueLeakUpdate:
+      type: object
+      properties:
+        severity:
+          type: string
+          enum: [low, medium, high, critical]
+        status:
+          type: string
+          enum: [open, in_progress, resolved]
+        revenueLossEstimate:
+          type: number
+        rootCause:
+          type: string
+        evidence:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+
+    LeakStats:
+      type: object
+      properties:
+        total:
+          type: integer
+        byType:
+          type: object
+          additionalProperties:
+            type: integer
+        bySeverity:
+          type: object
+          additionalProperties:
+            type: integer
+        totalRevenueLoss:
+          type: number
+        resolvedCount:
+          type: integer
+      required: [total, byType, bySeverity, totalRevenueLoss, resolvedCount]
+
+    # ── Diagnosis ──────────────────────────────────────────────────────────────
+    Diagnosis:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        leakId:
+          type: ["integer", "null"]
+        whatIsHappening:
+          type: string
+        whyItIsHappening:
+          type: string
+        financialImpact:
+          type: string
+        supportingEvidence:
+          type: string
+        recommendedFix:
+          type: string
+        bestNextAction:
+          type: string
+        supportingActions:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - userId
+        - whatIsHappening
+        - whyItIsHappening
+        - financialImpact
+        - supportingEvidence
+        - recommendedFix
+        - bestNextAction
+        - supportingActions
+        - createdAt
+
+    DiagnosisInput:
+      type: object
+      properties:
+        leakId:
+          type: integer
+        whatIsHappening:
+          type: string
+        whyItIsHappening:
+          type: string
+        financialImpact:
+          type: string
+        supportingEvidence:
+          type: string
+        recommendedFix:
+          type: string
+        bestNextAction:
+          type: string
+        supportingActions:
+          type: array
+          items:
+            type: string
+      required:
+        - whatIsHappening
+        - whyItIsHappening
+        - financialImpact
+        - supportingEvidence
+        - recommendedFix
+        - bestNextAction
+
+    # ── Actions ────────────────────────────────────────────────────────────────
+    Action:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        leakId:
+          type: ["integer", "null"]
+        diagnosisId:
+          type: ["integer", "null"]
+        title:
+          type: string
+        description:
+          type: string
+        effortLevel:
+          type: string
+          enum: [low, medium, high]
+        priority:
+          type: string
+          enum: [low, medium, high, critical]
+        estimatedImpact:
+          type: string
+        expectedRevenueRecovery:
+          type: number
+        status:
+          type: string
+          enum: [not_started, in_progress, completed]
+        isBestNextAction:
+          type: boolean
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required:
+        - id
+        - userId
+        - title
+        - description
+        - effortLevel
+        - priority
+        - estimatedImpact
+        - expectedRevenueRecovery
+        - status
+        - isBestNextAction
+        - createdAt
+        - updatedAt
+
+    ActionInput:
+      type: object
+      properties:
+        leakId:
+          type: integer
+        diagnosisId:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        effortLevel:
+          type: string
+          enum: [low, medium, high]
+        priority:
+          type: string
+          enum: [low, medium, high, critical]
+        estimatedImpact:
+          type: string
+        expectedRevenueRecovery:
+          type: number
+        isBestNextAction:
+          type: boolean
+      required:
+        - title
+        - description
+        - effortLevel
+        - priority
+        - estimatedImpact
+        - expectedRevenueRecovery
+
+    ActionUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        effortLevel:
+          type: string
+          enum: [low, medium, high]
+        priority:
+          type: string
+          enum: [low, medium, high, critical]
+        estimatedImpact:
+          type: string
+        expectedRevenueRecovery:
+          type: number
+        status:
+          type: string
+          enum: [not_started, in_progress, completed]
+        isBestNextAction:
+          type: boolean
+
+    ActionStats:
+      type: object
+      properties:
+        total:
+          type: integer
+        notStarted:
+          type: integer
+        inProgress:
+          type: integer
+        completed:
+          type: integer
+        totalExpectedRecovery:
+          type: number
+        totalActualRecovery:
+          type: number
+      required:
+        - total
+        - notStarted
+        - inProgress
+        - completed
+        - totalExpectedRecovery
+        - totalActualRecovery
+
+    # ── Impact ─────────────────────────────────────────────────────────────────
+    ImpactRecord:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        actionId:
+          type: ["integer", "null"]
+        leakId:
+          type: ["integer", "null"]
+        metricName:
+          type: string
+        beforeValue:
+          type: number
+        afterValue:
+          type: number
+        unit:
+          type: string
+        revenueRecovered:
+          type: number
+        notes:
+          type: ["string", "null"]
+        recordedAt:
+          type: string
+      required:
+        - id
+        - userId
+        - metricName
+        - beforeValue
+        - afterValue
+        - unit
+        - revenueRecovered
+        - recordedAt
+
+    ImpactRecordInput:
+      type: object
+      properties:
+        actionId:
+          type: integer
+        leakId:
+          type: integer
+        metricName:
+          type: string
+        beforeValue:
+          type: number
+        afterValue:
+          type: number
+        unit:
+          type: string
+        revenueRecovered:
+          type: number
+        notes:
+          type: string
+      required:
+        - metricName
+        - beforeValue
+        - afterValue
+        - unit
+        - revenueRecovered
+
+    ImpactSummary:
+      type: object
+      properties:
+        totalRevenueRecovered:
+          type: number
+        conversionImprovement:
+          type: number
+        campaignImprovement:
+          type: number
+        roiImprovement:
+          type: number
+        recordCount:
+          type: integer
+        recentRecords:
+          type: array
+          items:
+            $ref: "#/components/schemas/ImpactRecord"
+      required:
+        - totalRevenueRecovered
+        - conversionImprovement
+        - campaignImprovement
+        - roiImprovement
+        - recordCount
+        - recentRecords
+
+    # ── Ad Intelligence ────────────────────────────────────────────────────────
+    AdEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+        platform:
+          type: string
+          enum: [facebook, tiktok, google]
+        industry:
+          type: string
+        objective:
+          type: string
+        format:
+          type: string
+        region:
+          type: ["string", "null"]
+        thumbnailUrl:
+          type: ["string", "null"]
+        previewUrl:
+          type: ["string", "null"]
+        headline:
+          type: ["string", "null"]
+        adCopy:
+          type: ["string", "null"]
+        engagementScore:
+          type: number
+        creativeQualityScore:
+          type: number
+        trendScore:
+          type: number
+        isTrending:
+          type: boolean
+        trendingPattern:
+          type: ["string", "null"]
+        hookAnalysis:
+          type: ["string", "null"]
+        ctaAnalysis:
+          type: ["string", "null"]
+        emotionalTriggers:
+          type: array
+          items:
+            type: string
+        offerAnalysis:
+          type: ["string", "null"]
+        creativeStrategyAnalysis:
+          type: ["string", "null"]
+        whyItWorks:
+          type: ["string", "null"]
+        whichLeakItAddresses:
+          type: ["string", "null"]
+        aiInsight:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+      required:
+        - id
+        - platform
+        - industry
+        - objective
+        - format
+        - engagementScore
+        - creativeQualityScore
+        - trendScore
+        - isTrending
+        - emotionalTriggers
+        - createdAt
+
+    AdEntryInput:
+      type: object
+      properties:
+        platform:
+          type: string
+          enum: [facebook, tiktok, google]
+        industry:
+          type: string
+        objective:
+          type: string
+        format:
+          type: string
+        region:
+          type: string
+        thumbnailUrl:
+          type: string
+        previewUrl:
+          type: string
+        headline:
+          type: string
+        adCopy:
+          type: string
+        engagementScore:
+          type: number
+        creativeQualityScore:
+          type: number
+        trendScore:
+          type: number
+        isTrending:
+          type: boolean
+        trendingPattern:
+          type: string
+        aiInsight:
+          type: string
+      required: [platform, industry, objective, format]
+
+    AdAnalysisRequest:
+      type: object
+      properties:
+        adUrl:
+          type: string
+        notes:
+          type: string
+
+    AdAnalysis:
+      type: object
+      properties:
+        hookAnalysis:
+          type: string
+        ctaAnalysis:
+          type: string
+        emotionalTriggers:
+          type: array
+          items:
+            type: string
+        offerAnalysis:
+          type: string
+        creativeStructure:
+          type: string
+        whyItWorks:
+          type: string
+        problemSolved:
+          type: string
+        leakAddressed:
+          type: string
+      required:
+        - hookAnalysis
+        - ctaAnalysis
+        - emotionalTriggers
+        - offerAnalysis
+        - creativeStructure
+        - whyItWorks
+        - problemSolved
+        - leakAddressed
+
+    AdStrategy:
+      type: object
+      properties:
+        adCopyVariations:
+          type: array
+          items:
+            type: string
+        hookVariations:
+          type: array
+          items:
+            type: string
+        ctaSuggestions:
+          type: array
+          items:
+            type: string
+        funnelSuggestions:
+          type: array
+          items:
+            type: string
+        landingPageSuggestions:
+          type: array
+          items:
+            type: string
+        offerSuggestions:
+          type: array
+          items:
+            type: string
+      required:
+        - adCopyVariations
+        - hookVariations
+        - ctaSuggestions
+        - funnelSuggestions
+        - landingPageSuggestions
+        - offerSuggestions
+
+    # ── Collections ────────────────────────────────────────────────────────────
+    Collection:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+          enum: [inspiration, competitor_analysis, test_later, winning_ads]
+        description:
+          type: ["string", "null"]
+        adIds:
+          type: array
+          items:
+            type: integer
+        adCount:
+          type: integer
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required:
+        - id
+        - userId
+        - name
+        - type
+        - adIds
+        - adCount
+        - createdAt
+        - updatedAt
+
+    CollectionInput:
+      type: object
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+          enum: [inspiration, competitor_analysis, test_later, winning_ads]
+        description:
+          type: string
+      required: [name, type]
+
+    CollectionUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+
+    CollectionAdInput:
+      type: object
+      properties:
+        adId:
+          type: integer
+      required: [adId]
+
+    # ── Integrations ───────────────────────────────────────────────────────────
+    Integration:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        platform:
+          type: string
+          enum:
+            - meta_ads
+            - google_ads
+            - tiktok_ads
+            - google_analytics
+            - stripe
+            - paystack
+            - shopify
+            - woocommerce
+            - hubspot
+        status:
+          type: string
+          enum: [connected, disconnected, paused, error]
+        accountName:
+          type: ["string", "null"]
+        lastSync:
+          type: ["string", "null"]
+        dataHealth:
+          type: string
+          enum: [good, warning, error, unknown]
+        syncEnabled:
+          type: boolean
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required:
+        - id
+        - userId
+        - platform
+        - status
+        - dataHealth
+        - syncEnabled
+        - createdAt
+        - updatedAt
+
+    IntegrationInput:
+      type: object
+      properties:
+        platform:
+          type: string
+          enum:
+            - meta_ads
+            - google_ads
+            - tiktok_ads
+            - google_analytics
+            - stripe
+            - paystack
+            - shopify
+            - woocommerce
+            - hubspot
+        accountName:
+          type: string
+      required: [platform]
+
+    IntegrationUpdate:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [connected, disconnected, paused, error]
+        accountName:
+          type: string
+        syncEnabled:
+          type: boolean
+        lastSync:
+          type: string

@@ -1,0 +1,725 @@
+Build a production-grade SaaS web application called “Revenue Leak Detector” — an AI-powered Revenue & Campaign Intelligence Operating System designed for Business Owners, Marketing Professionals, Agencies, and Freelancers.
+
+This is NOT an analytics dashboard, ad library, or reporting tool. It is a decision-making and execution platform that helps users identify where revenue is leaking, understand why it is happening, receive prioritized recommendations, execute improvements, analyze ad strategies, and track measurable business outcomes.
+
+====================================================
+PRODUCT GOAL
+============
+
+The platform must help users:
+
+* Detect revenue leaks
+* Quantify revenue loss
+* Diagnose root causes
+* Receive AI-powered recommendations
+* Execute fixes
+* Analyze ad strategies
+* Improve campaign performance
+* Increase revenue
+* Track outcomes over time
+
+The platform must always prioritize:
+
+1. Revenue impact
+2. Business growth
+3. Simplicity and clarity
+
+====================================================
+AUTHENTICATION
+==============
+
+Provide:
+
+* Login
+* Sign Up
+* Forgot Password
+* Reset Password
+* Google Authentication
+
+Top-right navigation:
+
+* Login
+* Sign Up
+
+Authentication must feel premium, fast, and modern.
+
+====================================================
+ONBOARDING FLOW
+===============
+
+After signup:
+
+Step 1:
+Select Role
+
+Options:
+
+* Business Owner
+* Marketing Professional
+* Agency
+* Freelancer
+
+Step 2:
+Business Information
+
+Collect:
+
+* Business Name
+* Industry
+* Business Description
+* Website
+* Revenue Goal
+* Primary Business Objective
+
+Step 3:
+Data Setup
+
+Options:
+
+* Connect Accounts
+* Manual Setup
+* Skip for Now
+
+Step 4:
+Personalized Dashboard Creation
+
+Generate customized dashboard based on role and business type.
+
+====================================================
+ROLE-BASED EXPERIENCE
+=====================
+
+BUSINESS OWNER MODE
+
+Focus:
+
+* Simplicity
+* Clarity
+* Revenue visibility
+
+Show:
+
+* Revenue Health Score
+* Revenue At Risk
+* Top Revenue Leaks
+* Best Next Action
+* AI Executive Summary
+* Impact Tracking
+
+Use simple language.
+
+Do not overwhelm with technical metrics.
+
+---
+
+MARKETING PROFESSIONAL MODE
+
+Focus:
+
+* Campaign optimization
+* Attribution
+* Creative performance
+* Reporting
+
+Show:
+
+* CTR
+* CPC
+* ROAS
+* Conversion Rate
+* Campaign Intelligence
+* Audience Insights
+* Creative Performance
+* Experiment Recommendations
+
+---
+
+AGENCY MODE
+
+Must support:
+
+* Multiple client workspaces
+* Client switching
+* Separate dashboards
+* Client reports
+* Executive summaries
+* Performance comparisons
+
+====================================================
+AI REVENUE ENGINE
+=================
+
+The AI system operates as a business intelligence engine.
+
+Input:
+
+* Connected platforms
+* Manual data
+* Uploaded reports
+
+Process:
+
+* Normalize data
+* Analyze patterns
+* Detect anomalies
+* Detect revenue leaks
+* Prioritize actions
+
+Output:
+
+* Diagnosis
+* Revenue impact
+* Recommendations
+* Action plans
+
+====================================================
+REVENUE LEAK DETECTION
+======================
+
+Detect:
+
+* Conversion Leaks
+* Ad Spend Waste
+* Retention Leaks
+* Checkout Friction
+* Funnel Drop-Offs
+* Lead Quality Issues
+* Audience Saturation
+* Poor Creative Performance
+
+Each leak must include:
+
+* Leak Type
+* Severity
+* Revenue Loss Estimate
+* Confidence Score
+* Root Cause
+* Evidence
+
+====================================================
+AI DIAGNOSIS ENGINE
+===================
+
+For every leak:
+
+Explain:
+
+* What is happening
+* Why it is happening
+* Financial impact
+* Supporting evidence
+* Recommended fix
+
+Generate:
+
+* One Best Next Action
+* Supporting actions
+
+The AI must make decisions, not just display data.
+
+====================================================
+ACTION ENGINE
+=============
+
+Every issue must generate:
+
+Best Next Action
+
+Supporting Actions
+
+Each action includes:
+
+* Effort Level
+* Priority
+* Estimated Impact
+* Expected Revenue Recovery
+
+Status Tracking:
+
+* Not Started
+* In Progress
+* Completed
+
+====================================================
+IMPACT TRACKING
+===============
+
+Track:
+
+* Revenue recovered
+* Conversion improvements
+* Campaign improvements
+* ROI improvements
+* Performance before and after
+
+Show:
+
+* Historical trends
+* Improvement summaries
+* Outcome reporting
+
+====================================================
+INTEGRATIONS
+============
+
+Supported Integrations:
+
+* Meta Ads
+* Facebook Ads
+* Instagram Ads
+* Google Ads
+* TikTok Ads
+* Google Analytics
+* Stripe
+* Paystack
+* Shopify
+* WooCommerce
+* HubSpot
+
+====================================================
+INTEGRATION UX FLOW
+===================
+
+Settings → Integrations
+
+Each integration card displays:
+
+* Status
+* Last Sync
+* Data Health
+* Connected Assets
+
+Flow:
+
+Connect Account →
+Authenticate →
+Select Account →
+Sync Data →
+Enable Monitoring
+
+Support:
+
+* Multiple accounts
+* Account switching
+* Pause sync
+* Resume sync
+* Reconnect account
+* Disconnect account
+
+Integrations must use OAuth.
+
+No manual ad-link connections.
+
+====================================================
+MANUAL MODE
+===========
+
+Users can manually enter:
+
+* Revenue
+* Ad Spend
+* Conversion Rate
+* Customers
+* Refunds
+* Traffic
+
+System must still generate full analysis.
+
+====================================================
+AD INTELLIGENCE MODULE
+======================
+
+This is NOT an ad library.
+
+It is an ad strategy intelligence platform.
+
+Purpose:
+
+Help users understand why ads work and how to apply successful strategies.
+
+====================================================
+AD INTELLIGENCE NAVIGATION
+==========================
+
+Top Tabs:
+
+* Facebook Ads (Default)
+* TikTok Ads
+* Google Ads
+
+Only one platform active at a time.
+
+Switching tabs updates results dynamically.
+
+====================================================
+SEARCH & FILTERS
+================
+
+Search Bar
+
+Search by:
+
+* Keyword
+* Industry
+* Objective
+
+Filters:
+
+* Industry
+* Objective
+* Format
+* Region
+
+====================================================
+AD DISPLAY EXPERIENCE
+=====================
+
+Every ad card must show:
+
+* Real image preview
+* Real video preview
+* Platform label
+* Industry label
+* Objective label
+
+No text-only ads.
+
+Display:
+
+* Creative thumbnail
+* Short AI insight
+
+Examples:
+
+* Strong emotional hook
+* High urgency CTA
+* Strong social proof
+* UGC-style creative
+
+====================================================
+AD RANKING
+==========
+
+Rank ads using:
+
+* Engagement signals
+* Creative quality signals
+* Trend signals
+* Recency
+
+====================================================
+TREND DETECTION
+===============
+
+Detect:
+
+* Trending creatives
+* Repeated patterns
+* Popular hooks
+* Popular offers
+
+Label as:
+
+Trending Creative Pattern
+
+====================================================
+AD BREAKDOWN PAGE
+=================
+
+For each ad:
+
+Show:
+
+* Ad preview
+* Hook Analysis
+* CTA Analysis
+* Emotional Triggers
+* Offer Analysis
+* Creative Strategy Analysis
+
+Answer:
+
+* Why this ad works
+* What problem it solves
+* Which revenue leak it addresses
+
+====================================================
+APPLY STRATEGY FEATURE
+======================
+
+Generate:
+
+* Ad Copy Variations
+* Hook Variations
+* CTA Suggestions
+* Funnel Suggestions
+* Landing Page Suggestions
+* Offer Suggestions
+
+Transform insight into execution.
+
+====================================================
+ANALYZE ANY AD
+==============
+
+Allow:
+
+* Ad URL input
+* Image upload
+* Video upload
+
+AI analyzes:
+
+* Hook
+* CTA
+* Offer
+* Messaging
+* Creative Structure
+
+====================================================
+COLLECTIONS
+===========
+
+Allow users to save ads into:
+
+* Inspiration
+* Competitor Analysis
+* Test Later
+* Winning Ads
+
+====================================================
+EMPTY STATES
+============
+
+Never show blank screens.
+
+Empty states must provide:
+
+* Explanation
+* Suggested actions
+* Recommended filters
+* Example searches
+
+====================================================
+DASHBOARD
+=========
+
+Primary dashboard sections:
+
+1. Revenue Health Score
+
+2. Revenue At Risk
+
+3. Top Revenue Leaks
+
+4. Best Next Action
+
+5. AI Executive Summary
+
+6. Impact Tracking
+
+7. Recent Diagnoses
+
+8. Recommended Improvements
+
+Dashboard must answer:
+
+* Where am I losing money?
+* Why am I losing money?
+* What should I do next?
+* What impact will it have?
+
+====================================================
+SETTINGS
+========
+
+Settings must include:
+
+* Profile Settings
+* Business Profile
+* Team Members
+* Notifications
+* Integrations
+* Security
+* Billing
+* Appearance
+
+====================================================
+BUSINESS PROFILE
+================
+
+Editable:
+
+* Business Name
+* Industry
+* Description
+* Goals
+* Revenue Targets
+* Website
+* Team Size
+
+AI should use this information to personalize recommendations.
+
+====================================================
+APPEARANCE
+==========
+
+Support:
+
+* Light Mode
+* Dark Mode
+
+Toggle available in Settings.
+
+====================================================
+DESIGN SYSTEM
+=============
+
+Style:
+
+* Premium SaaS
+* Minimalist
+* Enterprise-grade
+* Modern
+* Clean
+
+Color System:
+
+Primary:
+
+* Purple
+
+Base:
+
+* Black
+* White
+
+Supporting:
+
+* Lavender
+* Slate Gray
+
+Status:
+
+* Green
+* Amber
+* Red
+
+====================================================
+ICONS
+=====
+
+Use:
+
+* Minimal outline icons only
+
+Avoid:
+
+* Emojis
+* Decorative icons
+* Excessive icon usage
+
+====================================================
+SPACING SYSTEM
+==============
+
+Apply strict spacing consistency.
+
+Spacing Scale:
+
+* 4px
+* 8px
+* 12px
+* 16px
+* 24px
+* 32px
+* 48px
+* 64px
+
+Requirements:
+
+* Proper card padding
+* Consistent margins
+* Proper alignment
+* No edge collisions
+* No cramped layouts
+
+Every page must feel professionally designed.
+
+====================================================
+LANDING PAGE
+============
+
+Human-centered.
+
+Absolutely use REAL HUMAN PHOTOGRAPHY.
+
+Do not use:
+
+* AI humans
+* Dashboard hero images
+* Generic SaaS illustrations
+* Abstract artwork
+
+Hero must show:
+
+* Real founders
+* Real professionals
+* Real business people
+
+Headline:
+
+Stop Guessing Where Revenue Is Leaking.
+
+Subheadline:
+
+AI-powered revenue intelligence that identifies where your business is losing money and shows exactly how to fix it.
+
+CTAs:
+
+* Start Free Analysis
+* Watch Demo
+
+====================================================
+LANDING PAGE STRUCTURE
+======================
+
+1. Hero
+2. Trust Indicators
+3. Business Problems
+4. How It Works
+5. Product Screenshots
+6. Features
+7. Testimonials
+8. Final CTA
+
+====================================================
+ANIMATIONS
+==========
+
+Use subtle premium motion.
+
+Examples:
+
+* Fade in on scroll
+* Smooth transitions
+* Soft hover states
+* Elegant page transitions
+
+Avoid:
+
+* Bouncy effects
+* Flashy motion
+* Distracting animations
+
+Reference quality:
+
+* Stripe
+* Linear
+* Notion
+
+====================================================
+FINAL PRODUCT POSITIONING
+=========================
+
+Revenue Leak Detector is an AI-powered Revenue & Campaign Intelligence Operating System that helps business owners, marketers, agencies, and freelancers identify revenue leaks, understand root causes, improve campaigns, apply winning marketing strategies, execute fixes, and measure real business growth through intelligent recommendations and continuous optimization.
