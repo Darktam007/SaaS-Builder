@@ -8,105 +8,131 @@ import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AlertTriangle, Plus, ChevronRight, Activity } from "lucide-react";
+import { AlertTriangle, Plus, ChevronRight } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+const SEVERITY_DOT: Record<string, string> = {
+  critical: "bg-destructive",
+  high: "bg-amber-500",
+  medium: "bg-yellow-400",
+  low: "bg-muted-foreground/40",
+};
+
+const SEVERITY_BADGE: Record<string, string> = {
+  critical: "bg-destructive text-destructive-foreground border-destructive",
+  high: "bg-amber-500 text-white border-amber-500",
+  medium: "bg-yellow-400 text-yellow-950 border-yellow-400",
+  low: "bg-muted text-muted-foreground border-border",
+};
+
+const fmt = (n: number) =>
+  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
 
 export default function Leaks() {
   const [severityFilter, setSeverityFilter] = useState<string>("all");
-  
-  const queryParams = severityFilter !== 'all' ? { severity: severityFilter as any } : undefined;
-  
+  const queryParams = severityFilter !== "all" ? { severity: severityFilter as any } : undefined;
+
   const { data: leaks, isLoading } = useGetLeaks(queryParams, {
-    query: {
-      queryKey: ['getLeaks', queryParams] as any
-    }
+    query: { queryKey: ["getLeaks", queryParams] as any },
   });
-  
+
   const updateLeak = useUpdateLeak();
-
-  const getSeverityColor = (severity: string) => {
-    switch(severity) {
-      case 'critical': return 'bg-destructive text-destructive-foreground border-destructive';
-      case 'high': return 'bg-amber-500 text-white border-amber-500';
-      case 'medium': return 'bg-yellow-400 text-yellow-950 border-yellow-400';
-      case 'low': return 'bg-muted text-muted-foreground border-border';
-      default: return 'bg-primary text-primary-foreground';
-    }
-  };
-
-  const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(amount);
-  };
 
   return (
     <div className="space-y-6">
+      {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">Revenue Leaks</h2>
-          <p className="text-muted-foreground">Identify and prioritize areas where your business is losing money.</p>
+          <h2 className="text-2xl font-bold tracking-tight">Revenue Leaks</h2>
+          <p className="text-sm text-muted-foreground mt-0.5">
+            Identify and prioritize where your business is losing money.
+          </p>
         </div>
-        <Button>
-          <Plus className="w-4 h-4 mr-2" /> New Leak
+        <Button size="sm">
+          <Plus className="w-4 h-4" /> New Leak
         </Button>
       </div>
 
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-border pb-4">
-        <Tabs value={severityFilter} onValueChange={setSeverityFilter} className="w-full sm:w-auto">
-          <TabsList>
-            <TabsTrigger value="all">All</TabsTrigger>
-            <TabsTrigger value="critical">Critical</TabsTrigger>
-            <TabsTrigger value="high">High</TabsTrigger>
-            <TabsTrigger value="medium">Medium</TabsTrigger>
-            <TabsTrigger value="low">Low</TabsTrigger>
+      {/* Filter tabs */}
+      <div className="border-b border-border pb-4">
+        <Tabs value={severityFilter} onValueChange={setSeverityFilter}>
+          <TabsList className="h-9">
+            <TabsTrigger value="all" className="text-xs px-3">All</TabsTrigger>
+            {["critical", "high", "medium", "low"].map((s) => (
+              <TabsTrigger key={s} value={s} className="text-xs px-3 flex items-center gap-1.5 capitalize">
+                <span className={`w-1.5 h-1.5 rounded-full ${SEVERITY_DOT[s]}`} />
+                {s}
+              </TabsTrigger>
+            ))}
           </TabsList>
         </Tabs>
       </div>
 
+      {/* Count */}
+      {!isLoading && leaks && (
+        <p className="text-xs text-muted-foreground -mt-2">
+          {leaks.length} leak{leaks.length !== 1 ? "s" : ""} found
+          {severityFilter !== "all" && ` · filtered by ${severityFilter}`}
+        </p>
+      )}
+
       {isLoading ? (
-        <div className="grid md:grid-cols-2 gap-6">
-          {[1,2,3,4].map(i => <Skeleton key={i} className="h-64 rounded-xl" />)}
+        <div className="grid md:grid-cols-2 gap-5">
+          {[1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-64 rounded-xl" />)}
         </div>
       ) : leaks && leaks.length > 0 ? (
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-2 gap-5">
           {leaks.map((leak) => (
-            <Card key={leak.id} className="flex flex-col">
-              <CardHeader className="pb-3">
-                <div className="flex justify-between items-start mb-2">
-                  <Badge variant="outline" className="capitalize">
-                    {leak.leakType.replace(/_/g, ' ')}
+            <Card
+              key={leak.id}
+              className="flex flex-col transition-all duration-200 hover:shadow-md hover:-translate-y-0.5"
+            >
+              <CardHeader className="pb-3 px-5 pt-5">
+                <div className="flex items-start justify-between gap-3 mb-2">
+                  <Badge variant="outline" className="capitalize text-xs">
+                    {leak.leakType.replace(/_/g, " ")}
                   </Badge>
-                  <Badge className={getSeverityColor(leak.severity)}>
+                  <Badge className={`shrink-0 text-xs capitalize ${SEVERITY_BADGE[leak.severity] ?? ""}`}>
                     {leak.severity}
                   </Badge>
                 </div>
-                <CardTitle className="text-xl">{leak.title}</CardTitle>
+                <CardTitle className="text-lg leading-snug">{leak.title}</CardTitle>
               </CardHeader>
-              <CardContent className="flex-1">
-                <p className="text-sm text-muted-foreground mb-6 line-clamp-2">
+
+              <CardContent className="flex-1 px-5 pb-4 space-y-5">
+                <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
                   {leak.description}
                 </p>
-                
-                <div className="grid grid-cols-2 gap-4 mb-6">
-                  <div className="bg-destructive/5 p-3 rounded-lg border border-destructive/10">
-                    <span className="block text-xs font-medium text-destructive mb-1 uppercase tracking-wider">Revenue Loss</span>
-                    <span className="text-2xl font-bold text-destructive">{formatCurrency(leak.revenueLossEstimate)}</span>
+
+                {/* Metrics row */}
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="bg-destructive/5 border border-destructive/15 p-3.5 rounded-lg">
+                    <span className="block text-[10px] font-semibold text-destructive uppercase tracking-wider mb-1">
+                      Revenue Loss
+                    </span>
+                    <span className="text-2xl font-bold text-destructive tabular-nums">
+                      {fmt(leak.revenueLossEstimate)}
+                    </span>
                   </div>
-                  <div className="bg-muted p-3 rounded-lg border border-border">
-                    <div className="flex justify-between items-center mb-1">
-                      <span className="block text-xs font-medium text-muted-foreground uppercase tracking-wider">AI Confidence</span>
-                      <span className="text-xs font-bold">{leak.confidenceScore}%</span>
+                  <div className="bg-muted/50 border border-border p-3.5 rounded-lg">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+                        AI Confidence
+                      </span>
+                      <span className="text-xs font-bold tabular-nums">{leak.confidenceScore}%</span>
                     </div>
-                    <Progress value={leak.confidenceScore} className="h-2 mt-2" />
+                    <Progress value={leak.confidenceScore} className="h-1.5" />
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between border-t border-border pt-4">
-                  <span className="text-sm font-medium">Status</span>
-                  <Select 
-                    value={leak.status} 
+                {/* Status */}
+                <div className="flex items-center justify-between pt-3 border-t border-border">
+                  <span className="text-sm font-medium text-muted-foreground">Status</span>
+                  <Select
+                    value={leak.status}
                     onValueChange={(val) => updateLeak.mutate({ id: leak.id, data: { status: val as any } })}
                   >
-                    <SelectTrigger className="w-[140px] h-8 text-xs">
+                    <SelectTrigger className="w-[148px] h-8 text-xs cursor-pointer">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -117,9 +143,10 @@ export default function Leaks() {
                   </Select>
                 </div>
               </CardContent>
-              <CardFooter className="pt-0 pb-4 px-6">
-                <Link href={`/diagnoses`} className="w-full">
-                  <Button variant="secondary" className="w-full justify-between">
+
+              <CardFooter className="px-5 pb-5 pt-0">
+                <Link href="/diagnoses" className="w-full">
+                  <Button variant="secondary" className="w-full justify-between" size="sm">
                     View Diagnosis <ChevronRight className="w-4 h-4" />
                   </Button>
                 </Link>
@@ -131,7 +158,7 @@ export default function Leaks() {
         <EmptyState
           icon={AlertTriangle}
           title="No leaks found"
-          description="We couldn't find any revenue leaks matching your criteria. Your funnel is looking healthy!"
+          description="No revenue leaks match your current filter. Your funnel looks healthy!"
         />
       )}
     </div>
